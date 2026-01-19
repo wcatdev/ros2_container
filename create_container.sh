@@ -33,8 +33,10 @@ if [ ! -z $extdrv ]; then
 	fi
 
 	opts="--mount=type=volume,dst=/external-drive,volume-driver=local,volume-opt=device=$extdrv,volume-opt=type=exfat"
-fi	
+fi
+
 opts="$opts -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix --device=/dev/dri"
+opts="$opts -p 1234:1234 --restart always"
 
 for dev in /dev/video* /dev/media* ; do
 	opts="$opts --device=$dev:$dev"
